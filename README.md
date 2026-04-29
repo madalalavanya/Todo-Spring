@@ -209,38 +209,7 @@ Alternatively, add a `launch.json` under `.vscode/`:
     }
   ]
 }
-```
 
-### IntelliJ IDEA
-
-1. Open the project (`File → Open` → select the `todos` folder).
-2. Wait for Maven import to finish.
-3. Open `TodoApp.java`.
-4. Click the green **Run** arrow next to the `main` method to run, or right-click → **Debug 'TodoApp'**.
-5. Set breakpoints by clicking in the gutter.
-
-### Remote Debug (attach to a running JVM)
-
-Start the app with debug agent enabled:
-
-```bash
-java -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005 \
-     -jar target/todos-1.0-SNAPSHOT.jar
-```
-
-Then attach from VS Code or IntelliJ on port **5005**.
-
-VS Code `launch.json` for attach mode:
-
-```json
-{
-  "type": "java",
-  "name": "Attach to TodoApp",
-  "request": "attach",
-  "hostName": "localhost",
-  "port": 5005
-}
-```
 
 ---
 
