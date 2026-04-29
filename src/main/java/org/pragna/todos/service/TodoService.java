@@ -19,6 +19,9 @@ public class TodoService {
     }
 
     public void addTodo(Todo todo) {
+        if (todos == null) {
+            todos = new java.util.ArrayList<>();
+        }
         todos.add(todo);
     }
 
