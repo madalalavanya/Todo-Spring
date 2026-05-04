@@ -95,12 +95,12 @@ HTTP Request
 
 ## API Endpoints
 
-| Method | URL | Description |
-|--------|-----|-------------|
-| GET    | `/`        | Get all todos |
-| POST   | `/add`     | Add a new todo |
-| PUT    | `/update`  | Update an existing todo |
-| DELETE | `/delete`  | Delete a todo |
+| Method | URL | Body / Params | Description |
+|--------|-----|---------------|-------------|
+| GET    | `/`              | —                          | Get all todos |
+| POST   | `/add`           | JSON body: `Todo`          | Add a new todo |
+| PUT    | `/update/{id}`   | Path var `id`, JSON body: `Todo` | Update an existing todo |
+| DELETE | `/delete/{id}`   | Path var `id`              | Delete a todo |
 
 The server runs on **`http://localhost:8080`** by default.
 
@@ -243,7 +243,7 @@ curl -X POST http://localhost:8080/add \
 ### Update a todo
 
 ```bash
-curl -X PUT http://localhost:8080/update \
+curl -X PUT http://localhost:8080/update/1 \
      -H "Content-Type: application/json" \
      -d '{"id": 1, "title": "Buy groceries", "completed": true}'
 ```
@@ -251,15 +251,14 @@ curl -X PUT http://localhost:8080/update \
 ### Delete a todo
 
 ```bash
-curl -X DELETE "http://localhost:8080/delete?id=1"
+curl -X DELETE http://localhost:8080/delete/1
 ```
 
 ---
 
 ## Learning Exercises
 
-1. Wire the `id` parameter into the `DELETE /delete` endpoint in `TodoController`.
-2. Wire the request body into `POST /add` using `@RequestBody`.
-3. Wire the request body and path variable into `PUT /update` using `@RequestBody` and `@RequestParam`.
-4. Add input validation — what happens if a todo with the same `id` is added twice?
-5. Replace the in-memory list with a database using Spring Data JPA and H2.
+1. Add input validation — what happens if a todo with the same `id` is added twice?
+2. Return the created/updated `Todo` from `POST /add` and `PUT /update/{id}` instead of `void`.
+3. Return `404 Not Found` when updating or deleting a todo that doesn't exist.
+4. Replace the in-memory list with a database using Spring Data JPA and H2.
