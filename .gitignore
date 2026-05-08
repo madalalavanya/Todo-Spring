@@ -1,14 +1,4 @@
-# Maven build output
 target/
-
-# VS Code
+.idea/
 .vscode/
-
-# macOS
 .DS_Store
-
-# Compiled class files (if outside target)
-*.class
-
-# Log files
-*.log
